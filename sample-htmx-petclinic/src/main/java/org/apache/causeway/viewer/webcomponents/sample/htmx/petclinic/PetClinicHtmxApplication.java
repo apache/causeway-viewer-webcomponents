@@ -21,9 +21,12 @@ package org.apache.causeway.viewer.webcomponents.sample.htmx.petclinic;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.context.annotation.PropertySources;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
 
 import org.apache.causeway.core.config.presets.CausewayPresets;
 import org.apache.causeway.core.runtimeservices.CausewayModuleCoreRuntimeServices;
@@ -53,5 +56,13 @@ public class PetClinicHtmxApplication extends SpringBootServletInitializer {
 
     public static void main(final String[] args) {
         SpringApplication.run(PetClinicHtmxApplication.class, args);
+    }
+
+    @Bean
+    SecurityFilterChain petClinicPermissiveSecurityFilterChain(final HttpSecurity http) throws Exception {
+        return http
+                .authorizeHttpRequests(authorize -> authorize.anyRequest().permitAll())
+                .csrf(csrf -> csrf.disable())
+                .build();
     }
 }

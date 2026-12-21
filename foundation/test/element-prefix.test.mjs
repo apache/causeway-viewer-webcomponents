@@ -19,7 +19,7 @@
 
 import assert from 'node:assert/strict';
 import {access, readdir, readFile} from 'node:fs/promises';
-import {extname} from 'node:path';
+import {extname, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 
@@ -30,15 +30,14 @@ const {CausewayElementName, CausewayHostClass, CausewaySemanticEvent} = await im
 const {CAUSEWAY_FIELD_EDITOR} = await import('../src/field-widget.mjs');
 
 const WEB_COMPONENTS_ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const PROJECT_ROOT = fileURLToPath(new URL('../../../../', import.meta.url));
-const AUDIT_ROOTS = [
-  WEB_COMPONENTS_ROOT,
-  `${PROJECT_ROOT}/openspec/planned-changes`,
-  `${PROJECT_ROOT}/viewers/graphql/adoc`
-];
-const OPTIONAL_AUDIT_ROOTS = [
-  `${PROJECT_ROOT}/regressiontests/referenceapp/htmx`
-];
+// Integrated builds also audit the surrounding framework. Standalone CI supplies its checkout.
+const PROJECT_ROOT = process.env.CAUSEWAY_ROOT
+  || (WEB_COMPONENTS_ROOT.endsWith('/viewers/webcomponents/') ? resolve(WEB_COMPONENTS_ROOT, '../..') : null);
+const AUDIT_ROOTS = [WEB_COMPONENTS_ROOT];
+if (PROJECT_ROOT) {
+  AUDIT_ROOTS.push(`${PROJECT_ROOT}/openspec/planned-changes`, `${PROJECT_ROOT}/viewers/graphql/adoc`);
+}
+const OPTIONAL_AUDIT_ROOTS = PROJECT_ROOT ? [`${PROJECT_ROOT}/regressiontests/referenceapp/htmx`] : [];
 const SOURCE_EXTENSIONS = new Set(['.adoc', '.css', '.html', '.java', '.js', '.md', '.mjs', '.yaml', '.yml']);
 const APPLICATION_MARKUP_ROOTS = [
   `${WEB_COMPONENTS_ROOT}/sample-html/src/main/resources`,
@@ -111,7 +110,7 @@ async function auditRoots() {
 async function sourceFiles(directory) {
   const files = [];
   for (const entry of await readdir(directory, {withFileTypes: true})) {
-    if (entry.name === 'node_modules' || entry.name === 'target' || entry.name === 'dist'
+    if (entry.name === '.git' || entry.name === 'node_modules' || entry.name === 'target' || entry.name === 'dist'
         || (entry.name === 'assets' && directory.endsWith('/static/vue'))) continue;
     const path = `${directory}/${entry.name}`;
     if (entry.isDirectory()) {
@@ -132,7 +131,7 @@ test('source contains only the compact custom-element namespace', async () => {
         if (OLD_TAG.test(line)
             || (ELEMENT_API_MARKERS.some(marker => line.includes(marker)) && OLD_API_NAME.test(line))
             || ((['.adoc', '.css', '.html'].includes(extname(path)) || path.endsWith('/component-styles.mjs')) && OLD_TYPE_SELECTOR.test(line.trim()))) {
-          stale.push(`${path.slice(PROJECT_ROOT.length + 1)}:${index + 1}: ${line.trim()}`);
+          stale.push(`${relative(WEB_COMPONENTS_ROOT, path)}:${index + 1}: ${line.trim()}`);
         }
       }
     }
@@ -153,7 +152,7 @@ test('member-bearing elements use native id without stale member DOM APIs', asyn
               || OLD_MEMBER_DOM_API.test(line)
               || OLD_MEMBER_ACCESSOR.test(line)
               || OLD_MEMBER_PROPERTY.test(line))) {
-          stale.push(`${path.slice(PROJECT_ROOT.length + 1)}:${index + 1}: ${line.trim()}`);
+          stale.push(`${relative(WEB_COMPONENTS_ROOT, path)}:${index + 1}: ${line.trim()}`);
         }
       }
     }
@@ -168,7 +167,7 @@ test('application markup does not expose raw Vaadin elements', async () => {
       const lines = (await readFile(path, 'utf8')).split('\n');
       for (const [index, line] of lines.entries()) {
         if (RAW_VAADIN_MARKUP.test(line)) {
-          stale.push(`${path.slice(PROJECT_ROOT.length + 1)}:${index + 1}: ${line.trim()}`);
+          stale.push(`${relative(WEB_COMPONENTS_ROOT, path)}:${index + 1}: ${line.trim()}`);
         }
       }
     }

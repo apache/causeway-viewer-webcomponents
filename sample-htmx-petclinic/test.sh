@@ -31,13 +31,12 @@ fi
 
 if [[ "${1:-}" == "--install-browser" ]]; then
   shift
-  "$MVN" -f "$POM" -pl htmx -am install -DskipTests
-  "$MVN" -f "$ROOT/sample-htmx-petclinic/pom.xml" -P"$PROFILE" \
-    -DskipTests test-compile \
-    -Dexec.mainClass=com.microsoft.playwright.CLI \
-    -Dexec.classpathScope=test \
-    -Dexec.args="install chromium" \
-    exec:java
+  # Resolve test dependencies in the reactor because the sample domain skips installation.
+  "$MVN" -f "$POM" -pl "$MODULE" -am -P"$PROFILE" \
+    -DskipTests test-compile dependency:build-classpath \
+    -Dmdep.outputFile=target/playwright.classpath "$@"
+  "${JAVA_HOME:+$JAVA_HOME/bin/}java" -cp "$(cat "$ROOT/$MODULE/target/playwright.classpath")" \
+    com.microsoft.playwright.CLI install chromium
 fi
 
 exec "$MVN" -f "$POM" -pl "$MODULE" -am -P"$PROFILE" \

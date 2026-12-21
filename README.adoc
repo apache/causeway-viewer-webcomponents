@@ -11,6 +11,8 @@ Optional `security-secman`, `htmx-security-secman`, and `vue-security-secman` mo
 Application developers should start with the link:adoc/modules/ROOT/pages/about.adoc[Web Component Viewers guide], which covers shared components, HTMX, Vue, and security integration.
 This README retains automated verification and manual contributor checks against a Causeway application.
 
+The link:migration/extraction.md[extraction record], link:migration/commit-map.txt[commit map] and link:migration/ownership.md[specification index] trace the original Causeway sources.
+
 == Prerequisites
 
 Use JDK 21 and Maven 3.9.13 for the reference build.

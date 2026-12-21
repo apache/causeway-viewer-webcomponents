@@ -19,9 +19,9 @@
 #
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MVN="${MVN:-mvn}"
-POM="$ROOT/viewers/webcomponents/pom.xml"
+POM="$ROOT/pom.xml"
 MODULE="sample-vue-petclinic"
 PROFILE="playwright-vue"
 
@@ -32,7 +32,7 @@ fi
 if [[ "${1:-}" == "--install-browser" ]]; then
   shift
   "$MVN" -f "$POM" -pl "$MODULE" -am install -DskipTests
-  "$MVN" -f "$ROOT/viewers/webcomponents/sample-vue-petclinic/pom.xml" -P"$PROFILE" \
+  "$MVN" -f "$ROOT/sample-vue-petclinic/pom.xml" -P"$PROFILE" \
     -DskipTests test-compile \
     -Dexec.mainClass=com.microsoft.playwright.CLI \
     -Dexec.classpathScope=test \

@@ -17,7 +17,7 @@ The module is an executable integration fixture and is skipped during Maven inst
 
 == Build and run
 
-JDK 17 or later is required.
+JDK 21 is required.
 The preferred development launch uses the reactor's `run-sample-html` Maven profile:
 
 [source,shell]
@@ -25,7 +25,7 @@ The preferred development launch uses the reactor's `run-sample-html` Maven prof
 export JAVA_HOME="$HOME/.sdkman/candidates/java/17.0.18-tem"
 export PATH="$JAVA_HOME/bin:$PATH"
 
-mvn -f viewers/webcomponents/pom.xml -Prun-sample-html
+mvn -f pom.xml -Prun-sample-html
 ----
 
 The profile selects `spring-boot:run` as its default goal, builds the foundation and sample in reactor order, skips the non-application reactor modules for the run goal, and starts only `sample-html`.
@@ -36,7 +36,7 @@ To use a different port, pass the Spring Boot application argument through the M
 
 [source,shell]
 ----
-mvn -f viewers/webcomponents/pom.xml -Prun-sample-html \
+mvn -f pom.xml -Prun-sample-html \
     -Dspring-boot.run.arguments=--server.port=19186
 ----
 
@@ -57,9 +57,9 @@ To verify the packaged artifact rather than run from compiled classes, build the
 
 [source,shell]
 ----
-mvn -f viewers/webcomponents/pom.xml -pl sample-html -am package
+mvn -f pom.xml -pl sample-html -am package
 
-JAR=$(find viewers/webcomponents/sample-html/target \
+JAR=$(find sample-html/target \
     -name 'causeway-viewer-webcomponents-sample-html-*.jar' \
     ! -name '*-sources.jar' \
     ! -name '*-javadoc.jar' \
@@ -416,7 +416,7 @@ After the populated collection loads, `collection-related-count` reports `2 rows
 
 == Manual browser checklist
 
-. Start the sample with `mvn -f viewers/webcomponents/pom.xml -Prun-sample-html` and wait for `Started SampleHtmlApplication`.
+. Start the sample with `mvn -f pom.xml -Prun-sample-html` and wait for `Started SampleHtmlApplication`.
 . Probe `/graphql` directly as shown below, open `/sample-html/index.html`, and wait for `sample-app[data-state="ready"]`.
 . Confirm the composite application menus reach bounded `partial-error`, render labelled primary, secondary, and tertiary navigation from one menu-resource request, preserve valid entries, omit hidden and malformed entries, and retain the disabled service action with its reason.
 . Confirm each standalone bar independently loads only its primary, secondary, or tertiary role and owns its interaction controller.
@@ -462,11 +462,11 @@ Lighthouse navigation audits scored 100 for Accessibility, Best Practices, and S
 
 == Automated integration verification
 
-Run the foundation and sample tests from the repository root:
+Run the foundation and sample tests from the viewer repository root:
 
 [source,shell]
 ----
-mvn -f viewers/webcomponents/pom.xml -pl sample-html -am test
+mvn -f pom.xml -pl sample-html -am test
 ----
 
 The sample integration test starts the application on a random port and verifies:

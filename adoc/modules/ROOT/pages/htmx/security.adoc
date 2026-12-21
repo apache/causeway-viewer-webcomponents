@@ -44,11 +44,11 @@ Use HTTPS, `HttpOnly` cookies, `Secure` cookies in HTTPS deployments, and a depl
 
 == Secured Petclinic walkthrough
 
-Stop the ordinary sample, then run from the repository root:
+Stop the ordinary sample, then run from the viewer repository root:
 
 [source,shell]
 ----
-./viewers/webcomponents/sample-htmx-petclinic/run-secured.sh
+./sample-htmx-petclinic/run-secured.sh
 ----
 
 Open `http://localhost:8080/htmx` and sign in with `sven` / `pass`.

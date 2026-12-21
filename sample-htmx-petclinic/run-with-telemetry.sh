@@ -60,7 +60,7 @@ AGENT_ARGS=()
 if [[ "$MODE" == agent ]]; then
   AGENT="${OTEL_JAVAAGENT_PATH:-$SCRIPT_DIR/target/agents/opentelemetry-javaagent.jar}"
   if [[ ! -f "$AGENT" && -z "${OTEL_JAVAAGENT_PATH:-}" ]]; then
-    "${MVN:-mvn}" -f "$SCRIPT_DIR/../../../parent/pom.xml" \
+    "${MVN:-mvn}" -f "$SCRIPT_DIR/../pom.xml" \
       org.apache.maven.plugins:maven-dependency-plugin:3.11.0:copy \
       -Dartifact=io.opentelemetry.javaagent:opentelemetry-javaagent:2.31.1 \
       "-DoutputDirectory=$SCRIPT_DIR/target/agents" -Dmdep.stripVersion=true

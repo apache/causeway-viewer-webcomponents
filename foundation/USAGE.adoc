@@ -964,9 +964,9 @@ Run the dependency-free tests directly:
 node --test --test-concurrency=1
 ----
 
-Or run them through Maven with JDK 17 or later:
+Or run them through Maven with JDK 21:
 
 [source,shell]
 ----
-mvn -f viewers/webcomponents/pom.xml test
+mvn -f pom.xml test
 ----

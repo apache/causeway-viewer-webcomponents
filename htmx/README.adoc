@@ -219,7 +219,7 @@ Run the cohesive sample with:
 
 [source,bash]
 ----
-mvn -f viewers/webcomponents/pom.xml -Prun-sample-htmx-petclinic
+mvn -f pom.xml -Prun-sample-htmx-petclinic
 ----
 
 Open `http://localhost:8080/htmx` for the generic viewer.

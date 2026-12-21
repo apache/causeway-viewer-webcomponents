@@ -39,7 +39,7 @@ From the repository root, with the xref:prerequisites.adoc[development prerequis
 
 [source,shell]
 ----
-./viewers/webcomponents/sample-vue-petclinic/run.sh
+./sample-vue-petclinic/run.sh
 ----
 
 Open `http://localhost:8080/vue/`.

@@ -21,23 +21,27 @@ Manual end-to-end verification requires a Causeway application exposing the rich
 
 == Automated verification
 
-Run all commands from the repository root unless a command explicitly changes directory.
+Run all commands from the viewer repository root unless a command explicitly changes directory.
 
 === Web-component Maven lifecycle
 
-Start in a fresh Causeway checkout with no local build marker.
-Use an isolated Maven repository throughout, including the browser checks.
-Validate before installing any viewer artifacts, then bootstrap the supplemental model used by the parent when processing remote resources.
+For a standalone build, use a separate Causeway checkout at the revision in `.github/framework-revision`.
+Set `CAUSEWAY` to its absolute path and leave its optional viewer unselected.
+Run the following from this viewer repository with JDK 21 and Node 26.
 
 [source,shell]
 ----
 repo=$(mktemp -d)
-mvn -Dmaven.repo.local="$repo" -Pviewer-webcomponents validate
-mvn -Dmaven.repo.local="$repo" -f supplemental-model/pom.xml install
-mvn -Dmaven.repo.local="$repo" -Pviewer-webcomponents clean verify
+mvn -Dmaven.repo.local="$repo" -f "$CAUSEWAY/supplemental-model/pom.xml" install
+mvn -Dmaven.repo.local="$repo" -f "$CAUSEWAY/pom.xml" -DskipTests install
+mvn -Dmaven.repo.local="$repo" validate
+mvn -Dmaven.repo.local="$repo" clean verify
 ----
 
-The first command involving Maven must work without a packaged Petclinic domain.
+For a combined build, initialise the pinned viewer in Causeway and use `mvn -Pviewer-webcomponents clean verify` at the framework root after bootstrapping the supplemental model.
+Use the same local Maven repository throughout.
+
+Viewer validation must work without a packaged Petclinic domain.
 The build must include the viewer aggregator, six library modules and four sample modules.
 Inspect the reactor summary, Surefire reports and foundation and HTMX Node test summaries.
 Check that the HTMX Petclinic integration test ran and that asset verification succeeded.
@@ -45,25 +49,25 @@ A skipped suite cannot establish a passing baseline.
 
 === Petclinic browser acceptance
 
-The following commands run the same test selections as the sample test scripts, building framework dependencies in the root reactor.
-Run each separately from the repository root using the same `repo` variable.
+The following commands run the same test selections as the sample test scripts, using the installed framework dependencies.
+Run each separately from the viewer repository root using the same `repo` variable.
 Playwright needs headless Chromium and may download browsers on first use.
 See the link:sample-htmx-petclinic/README.adoc[HTMX] and link:sample-vue-petclinic/README.adoc[Vue] guides for browser installation and executable overrides.
 
 [source,shell]
 ----
-mvn -Dmaven.repo.local="$repo" -Pviewer-webcomponents,playwright \
-  -pl .,viewers/webcomponents/sample-htmx-petclinic -am \
+mvn -Dmaven.repo.local="$repo" -Pplaywright \
+  -pl sample-htmx-petclinic -am \
   -Dtest=PetClinicHtmxApplication_IntegTest,PetClinicHtmxSecuredApplication_IntegTest,PetClinicHtmxPlaywrightTest,PetClinicHtmxSecuredPlaywrightTest \
   -Dsurefire.failIfNoSpecifiedTests=false test
 
-mvn -Dmaven.repo.local="$repo" -Pviewer-webcomponents,playwright-vue \
-  -pl .,viewers/webcomponents/sample-vue-petclinic -am \
+mvn -Dmaven.repo.local="$repo" -Pplaywright-vue \
+  -pl sample-vue-petclinic -am \
   -Dtest=PetClinicVueApplicationIntegTest,PetClinicVuePlaywrightTest \
   -Dsurefire.failIfNoSpecifiedTests=false test
 
-mvn -Dmaven.repo.local="$repo" -Pviewer-webcomponents,run-sample-vue-petclinic-secured \
-  -pl .,viewers/webcomponents/sample-vue-petclinic -am \
+mvn -Dmaven.repo.local="$repo" -Prun-sample-vue-petclinic-secured \
+  -pl sample-vue-petclinic -am \
   -Dtest=PetClinicVueSecuredApplication_IntegTest,PetClinicVueSecuredPlaywrightAcceptance \
   -Dsurefire.failIfNoSpecifiedTests=false test
 ----
@@ -78,7 +82,7 @@ The browser package can be tested independently of Maven:
 
 [source,shell]
 ----
-cd viewers/webcomponents/foundation
+cd foundation
 node --test --test-concurrency=1
 ----
 
@@ -90,7 +94,7 @@ Run the GraphQL model and viewer tests to detect incompatibilities with the endp
 
 [source,shell]
 ----
-mvn -Dmaven.repo.local="$repo" -pl viewers/graphql/model,viewers/graphql/viewer -am test
+mvn -Dmaven.repo.local="$repo" -f "$CAUSEWAY/pom.xml" -pl viewers/graphql/model,viewers/graphql/viewer -am test
 ----
 
 === BOM, source, and OpenSpec checks
@@ -99,7 +103,7 @@ Validate the dependency-management entry, source formatting, and OpenSpec specif
 
 [source,shell]
 ----
-mvn -f bom/pom.xml validate
+mvn -Dmaven.repo.local="$repo" -f "$CAUSEWAY/bom/pom.xml" validate
 
 git diff --check
 
@@ -112,7 +116,7 @@ After `mvn verify`, inspect the foundation artifact to confirm that the browser 
 
 [source,shell]
 ----
-jar tf viewers/webcomponents/foundation/target/causeway-viewer-webcomponents-foundation-*-SNAPSHOT.jar \
+jar tf foundation/target/causeway-viewer-webcomponents-foundation-*-SNAPSHOT.jar \
   | grep 'META-INF/resources/causeway-webcomponents/'
 ----
 
@@ -123,22 +127,22 @@ The listing should include `META-INF/resources/causeway-webcomponents/index.mjs`
 The preferred manual test serves the page and GraphQL endpoint from the same Causeway application origin.
 This avoids cross-origin and authentication-cookie differences that can obscure component behavior.
 
-The repository provides HTMX and Vue Petclinic applications over one shared deterministic JPA/H2 domain and rich GraphQL contract, plus `viewers/webcomponents/sample-html` as the stable low-level vanilla-component fixture.
+The repository provides HTMX and Vue Petclinic applications over one shared deterministic JPA/H2 domain and rich GraphQL contract, plus `sample-html` as the stable low-level vanilla-component fixture.
 The HTMX Petclinic application is the presentation reference for the Vue sample's application-owned shell and exact-type HomePage, PetOwner, Pet, and Visit pages.
-Start either ordinary Petclinic viewer from the repository root with:
+Start either ordinary Petclinic viewer from the viewer repository root with:
 
 [source,shell]
 ----
-./viewers/webcomponents/sample-htmx-petclinic/run.sh
-./viewers/webcomponents/sample-vue-petclinic/run.sh
+./sample-htmx-petclinic/run.sh
+./sample-vue-petclinic/run.sh
 ----
 
 Start the corresponding local SecMan and Spring Security variants with:
 
 [source,shell]
 ----
-./viewers/webcomponents/sample-htmx-petclinic/run-secured.sh
-./viewers/webcomponents/sample-vue-petclinic/run-secured.sh
+./sample-htmx-petclinic/run-secured.sh
+./sample-vue-petclinic/run-secured.sh
 ----
 
 Both secured applications use username `sven` and password `pass`, require current CSRF evidence for GraphQL and logout POSTs, restore safe viewer deep links after login, and consolidate utility actions into one tertiary menu labelled `sven` without separate visible authentication chrome.
@@ -149,11 +153,11 @@ The HTMX application also exposes `/wicket/`; sign in as `sven` with password `p
 See link:sample-htmx-petclinic/README.adoc[`sample-htmx-petclinic/README.adoc`], link:sample-vue-petclinic/README.adoc[`sample-vue-petclinic/README.adoc`], link:htmx/README.adoc[`htmx/README.adoc`], link:vue/README.adoc[`vue/README.adoc`], link:security-secman/README.adoc[`security-secman/README.adoc`], link:htmx-security-secman/README.adoc[`htmx-security-secman/README.adoc`], and link:vue-security-secman/README.adoc[`vue-security-secman/README.adoc`] for routes, customization, security ownership, and acceptance contracts.
 
 The vanilla sample supplies its own deterministic JPA/H2 data, the same rich GraphQL endpoint, packaged foundation modules, and stable low-level automation hooks.
-Start it from the repository root with:
+Start it from the viewer repository root with:
 
 [source,shell]
 ----
-mvn -f viewers/webcomponents/pom.xml -Prun-sample-html
+mvn -f pom.xml -Prun-sample-html
 ----
 
 Then open `http://localhost:8080/sample-html/index.html` and wait for the application state to become `ready`.
@@ -165,7 +169,7 @@ When testing from a source checkout, install the web-component artifact into the
 
 [source,shell]
 ----
-mvn -f viewers/webcomponents/pom.xml install
+mvn -f pom.xml install
 ----
 
 Add the foundation artifact to an application using components directly:
@@ -250,7 +254,7 @@ Replace the example logical type and object identifier with values present in th
 The logical type is the Causeway logical type name, not the generated GraphQL type name.
 The object identifier is the identifier accepted by the rich GraphQL lookup input.
 
-A source-tree version of this page is available at `viewers/webcomponents/foundation/demo/index.html`.
+A source-tree version of this page is available at `foundation/demo/index.html`.
 That page imports the unbundled modules directly and expects a same-origin `/graphql` endpoint.
 
 === Standalone static serving
@@ -259,7 +263,7 @@ For module-loading checks, the source-tree demonstrator can be served directly:
 
 [source,shell]
 ----
-cd viewers/webcomponents/foundation
+cd foundation
 python3 -m http.server 8081
 ----
 
@@ -409,8 +413,8 @@ Verify that `/causeway-webcomponents/index.mjs` and all imported `.mjs` resource
 
 == Additional foundation documentation
 
-`viewers/webcomponents/foundation/USAGE.adoc` documents package consumption, executor injection, context coordination, observable states, and the current deliberate exclusions in more detail.
-`viewers/webcomponents/foundation/README.adoc` provides a short module-level summary.
+`foundation/USAGE.adoc` documents package consumption, executor injection, context coordination, observable states, and the current deliberate exclusions in more detail.
+`foundation/README.adoc` provides a short module-level summary.
 
 This file intentionally uses Antora-compatible AsciiDoc structure so that it can later be moved into an Antora `pages` directory and added to the main documentation navigation.
 When that happens, source-tree path references should be replaced with Antora `xref` targets.

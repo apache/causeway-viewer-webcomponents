@@ -116,11 +116,11 @@ Review mixed browser-session and bearer-token ownership of a shared GraphQL path
 
 == Reference application and rollback
 
-Run the complete secured reference from the repository root with:
+Run the complete secured reference from the viewer repository root with:
 
 [source,bash]
 ----
-./viewers/webcomponents/sample-vue-petclinic/run-secured.sh
+./sample-vue-petclinic/run-secured.sh
 ----
 
 Sign in as `sven` with password `pass`.

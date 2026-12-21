@@ -18,11 +18,11 @@ The owner toolbar also demonstrates a compact foundation-owned unreferenced-acti
 
 == Run
 
-Use JDK 21 or later and run this command from the repository root:
+Use JDK 21 or later and run this command from the viewer repository root:
 
 [source,bash]
 ----
-./viewers/webcomponents/sample-htmx-petclinic/run.sh
+./sample-htmx-petclinic/run.sh
 ----
 
 The script respects an existing `JAVA_HOME`, discovers JDK 21 through macOS `/usr/libexec/java_home` when `JAVA_HOME` is unset, and uses `MVN` instead of `mvn` when that environment variable is supplied.
@@ -37,7 +37,7 @@ Run the separate local SecMan-authenticated configuration with:
 
 [source,bash]
 ----
-./viewers/webcomponents/sample-htmx-petclinic/run-secured.sh
+./sample-htmx-petclinic/run-secured.sh
 ----
 
 Open `http://localhost:8080/htmx` and sign in with username `sven` and password `pass`.
@@ -49,13 +49,13 @@ The secured launcher preserves the same `JAVA_HOME`, `MVN`, and pass-through Mav
 
 == Local traces and metrics
 
-With Docker Desktop (or a Docker daemon) and Docker Compose v2+ available, run from the repository root:
+With Docker Desktop (or a Docker daemon) and Docker Compose v2+ available, run from the viewer repository root:
 
 [source,bash]
 ----
 ./scripts/jaeger-local.sh start
 ./scripts/metrics-local.sh start
-./viewers/webcomponents/sample-htmx-petclinic/run-with-telemetry.sh
+./sample-htmx-petclinic/run-with-telemetry.sh
 ----
 
 This starts Jaeger and Prometheus/Grafana, then runs Petclinic with Boot-managed tracing and Micrometer metrics.
@@ -68,7 +68,7 @@ Stop Petclinic with Ctrl-C and switch tracing ownership by adding one flag:
 
 [source,bash]
 ----
-./viewers/webcomponents/sample-htmx-petclinic/run-with-telemetry.sh --agent
+./sample-htmx-petclinic/run-with-telemetry.sh --agent
 ----
 
 The agent owns traces and automatic HTTP/JDBC instrumentation; Micrometer still owns metrics.
@@ -108,18 +108,18 @@ See the M3 `otel-howto.adoc` for the complete manual verification guide and equi
 The opt-in `playwright` profile adds Playwright for Java only to the dedicated browser-test source set, so ordinary reactor builds do not resolve a browser or compile the Playwright suite.
 Playwright runs Chromium headlessly by default and does not take foreground focus.
 
-Run the integration, secured integration, and complete headless UI suites from the repository root:
+Run the integration, secured integration, and complete headless UI suites from the viewer repository root:
 
 [source,bash]
 ----
-./viewers/webcomponents/sample-htmx-petclinic/test.sh
+./sample-htmx-petclinic/test.sh
 ----
 
 Install Playwright Chromium on the first run when necessary:
 
 [source,bash]
 ----
-./viewers/webcomponents/sample-htmx-petclinic/test.sh --install-browser
+./sample-htmx-petclinic/test.sh --install-browser
 ----
 
 Any arguments after `--install-browser` are passed to the Maven test invocation.

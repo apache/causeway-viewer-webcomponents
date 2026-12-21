@@ -19,7 +19,7 @@
 #
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 if [[ -z "${JAVA_HOME:-}" && -x /usr/libexec/java_home ]]; then
   export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
@@ -27,6 +27,6 @@ fi
 
 exec "${MVN:-mvn}" \
   -T1C \
-  -f "$ROOT/viewers/webcomponents/pom.xml" \
+  -f "$ROOT/pom.xml" \
   -Prun-sample-htmx-petclinic \
   "$@"

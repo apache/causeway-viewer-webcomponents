@@ -118,7 +118,7 @@ This module explicitly excludes OAuth 2.0, OIDC, external-provider buttons, bear
 The planned `add-oauth-oidc-authentication-to-htmx-viewer` change covers provider authentication separately.
 Wicket and HTMX coexistence with active Spring CSRF filters is also deferred to `enable-csrf-safe-wicket-htmx-coexistence`.
 The secured Petclinic acceptance configuration therefore does not import Wicket or bypass security.
-Run it from the repository root with `./viewers/webcomponents/sample-htmx-petclinic/run-secured.sh`.
+Run it from the viewer repository root with `./sample-htmx-petclinic/run-secured.sh`.
 
 == Rollback
 

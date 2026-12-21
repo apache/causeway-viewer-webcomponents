@@ -53,11 +53,11 @@ Do not exempt GraphQL or logout from CSRF to make a custom executor work.
 
 == Secured Petclinic walkthrough
 
-Stop the ordinary sample and run from the repository root:
+Stop the ordinary sample and run from the viewer repository root:
 
 [source,shell]
 ----
-./viewers/webcomponents/sample-vue-petclinic/run-secured.sh
+./sample-vue-petclinic/run-secured.sh
 ----
 
 Open `http://localhost:8080/vue/object/petclinic.PetOwner/s_owner-mary` and sign in with `sven` / `pass`.

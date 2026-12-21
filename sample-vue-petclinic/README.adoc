@@ -14,11 +14,11 @@ The owner page matches HTMX by presenting remaining actions as a compact foundat
 
 == Run
 
-Use JDK 21 and run this command from the repository root:
+Use JDK 21 and run this command from the viewer repository root:
 
 [source,bash]
 ----
-./viewers/webcomponents/sample-vue-petclinic/run.sh
+./sample-vue-petclinic/run.sh
 ----
 
 Open these URLs after Spring Boot starts:
@@ -36,7 +36,7 @@ For example, this uses port 9090:
 
 [source,bash]
 ----
-./viewers/webcomponents/sample-vue-petclinic/run.sh \
+./sample-vue-petclinic/run.sh \
     -Dspring-boot.run.arguments=--server.port=9090
 ----
 
@@ -48,7 +48,7 @@ Run the local SecMan and Spring Security variant with:
 
 [source,bash]
 ----
-./viewers/webcomponents/sample-vue-petclinic/run-secured.sh
+./sample-vue-petclinic/run-secured.sh
 ----
 
 Open any `/vue` route and sign in with username `sven` and password `pass`.
@@ -69,14 +69,14 @@ Run the suite with:
 
 [source,bash]
 ----
-./viewers/webcomponents/sample-vue-petclinic/test.sh
+./sample-vue-petclinic/test.sh
 ----
 
 Install Playwright Chromium on the first run when necessary:
 
 [source,bash]
 ----
-./viewers/webcomponents/sample-vue-petclinic/test.sh --install-browser
+./sample-vue-petclinic/test.sh --install-browser
 ----
 
 The ordinary browser suite covers the HTMX presentation baseline, wide and narrow layout invariants, the four exact-type pages, stable application shell, direct links, refresh, back and forward navigation, generic fallback, invalid and absent objects, semantic navigation and results, menus, keyboard skip navigation, and both toolkit policies.
@@ -88,11 +88,11 @@ Any arguments after `--install-browser` are passed to the Maven test invocation.
 == Rebuild the Vue frontend
 
 Production Vue assets are committed under `src/main/resources/static/vue` so running the application does not require a Vite development server.
-After changing files under `frontend`, regenerate the locked production output from the repository root:
+After changing files under `frontend`, regenerate the locked production output from the viewer repository root:
 
 [source,bash]
 ----
-mvn -pl viewers/webcomponents/sample-vue-petclinic \
+mvn -pl sample-vue-petclinic \
     -am \
     -Pregenerate-vue-petclinic \
     package

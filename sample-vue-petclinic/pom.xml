@@ -126,7 +126,7 @@
                                     <files>
                                         <file>${project.basedir}/src/main/resources/static/vue/index.html</file>
                                     </files>
-                                    <message>Vue Petclinic assets are missing; run Maven with -Pregenerate-vue-petclinic.</message>
+                                    <message>Restore the tracked sample-vue-petclinic/src/main/resources/static/vue/index.html or run npm ci and npm run build in sample-vue-petclinic/frontend before Maven validation.</message>
                                 </requireFilesExist>
                             </rules>
                         </configuration>

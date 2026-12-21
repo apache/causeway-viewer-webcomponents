@@ -88,6 +88,9 @@ Any arguments after `--install-browser` are passed to the Maven test invocation.
 == Rebuild the Vue frontend
 
 Production Vue assets are committed under `src/main/resources/static/vue` so running the application does not require a Vite development server.
+If the tracked entry point is missing, restore it from Git before using Maven.
+Alternatively run `npm ci --ignore-scripts --no-audit --no-fund` and `npm run build` in `sample-vue-petclinic/frontend` to recreate the assets, then repeat validation.
+
 After changing files under `frontend`, regenerate the locked production output from the viewer repository root:
 
 [source,bash]

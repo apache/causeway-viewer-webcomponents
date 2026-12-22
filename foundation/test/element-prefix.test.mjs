@@ -107,6 +107,9 @@ async function auditRoots() {
   return roots;
 }
 
+// Historical proposals document earlier tag names and APIs.
+const ARCHIVE = resolve(WEB_COMPONENTS_ROOT, 'openspec/changes/archive');
+
 async function sourceFiles(directory) {
   const files = [];
   for (const entry of await readdir(directory, {withFileTypes: true})) {
@@ -114,6 +117,7 @@ async function sourceFiles(directory) {
         || (entry.name === 'assets' && directory.endsWith('/static/vue'))) continue;
     const path = `${directory}/${entry.name}`;
     if (entry.isDirectory()) {
+      if (resolve(path) === ARCHIVE) continue;
       files.push(...await sourceFiles(path));
     } else if (SOURCE_EXTENSIONS.has(extname(entry.name))) {
       files.push(path);

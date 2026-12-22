@@ -9,6 +9,6 @@
     "verify": "node verify.mjs"
   },
   "dependencies": {
-    "pdfjs-dist": "5.0.375"
+    "pdfjs-dist": "6.5.438"
   }
 }

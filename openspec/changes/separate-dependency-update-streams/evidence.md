@@ -19,3 +19,11 @@ The installed BOM and parent matched the source files.
 Coverage tests exercised missing, duplicate, new and unpaired paths.
 A PDF.js manifest edit in a disposable clone passed the frontend check with 196 assets.
 Adding stale text to generated/licenses/THIRD-PARTY.json caused the expected diff failure on regeneration.
+
+In disposable clones with changed package manifests, PDF.js, Vaadin Fields and Reference regenerated cleanly.
+Grid initially lacked Playwright Chromium and the Vue sample had no Vitest cases.
+After installing matching Chromium and allowing the empty sample suite, Grid, Vue and the sample production build passed.
+The sample ran no Vitest tests.
+Vaadin Actions and Menubar failed their existing npm audit gates on @vaadin/component-base ([GHSA-gwfx-7pfc-xg68](https://github.com/advisories/GHSA-gwfx-7pfc-xg68)).
+Keep those gates in place and route remediation through dependency review.
+Six promotion tests now cover retained branches and competing writers as well as stale results and hosted policy fallback.

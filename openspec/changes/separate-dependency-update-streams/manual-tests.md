@@ -59,3 +59,18 @@ Record alerts, automated security fixes and any needed administrator action sepa
 Hosted results remain *unverified* until rollout.
 
 Result:
+
+## MT-5 — Browser tooling and retained branches
+
+[Viewer update coverage](specs/viewer-dependency-updates/spec.md#requirement-viewer-update-coverage) and [promotion](specs/viewer-dependency-updates/spec.md#requirement-automatic-promotion-of-compatible-core-revisions)
+
+**Given** clean disposable clones and an available Chromium download.
+
+**When** repeating MT-1 with foundation/vaadin-grid and vue separately and running `python3 -B .github/test-promote.py`.
+
+**Then** Grid installs matching Chromium and its browser audit runs.
+Vue verifies its package and rebuilds the sample even with no sample Vitest tests.
+The promotion fixtures accept a new proposal after a retained merge and reject a conflicting push.
+Check Vaadin Actions and Menubar independently for the audit failure recorded in [evidence](evidence.md).
+
+Result:

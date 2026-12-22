@@ -27,3 +27,32 @@ The sample ran no Vitest tests.
 Vaadin Actions and Menubar failed their existing npm audit gates on @vaadin/component-base ([GHSA-gwfx-7pfc-xg68](https://github.com/advisories/GHSA-gwfx-7pfc-xg68)).
 Keep those gates in place and route remediation through dependency review.
 Six promotion tests now cover retained branches and competing writers as well as stale results and hosted policy fallback.
+
+## Hosted verification on 2026-12-22
+
+[Viewer PR #1](https://github.com/apache/causeway-viewer-webcomponents/pull/1) merged at 238f032.
+The [compatibility run](https://github.com/apache/causeway-viewer-webcomponents/actions/runs/51014381519) verified that viewer against Causeway 758ef25 and github-actions[bot] opened [baseline PR #17](https://github.com/apache/causeway-viewer-webcomponents/pull/17).
+Only .github/framework-revision changed.
+The promotion job left the PR pending for manual handling.
+GitHub reported no rules on main and no branch protection.
+The [PR check](https://github.com/apache/causeway-viewer-webcomponents/actions/runs/51022316293) on 692e00f reported action_required.
+A maintainer must review the workflow, approve its run and check the result before merging.
+This confirms the restricted-permissions path.
+Successful verification of that PR and unattended merging remain unverified.
+
+All six initial Dependabot runs succeeded.
+The [Maven discovery log](https://github.com/apache/causeway-viewer-webcomponents/actions/runs/51014395179) shows updates for HTMX, Playwright and build-helper-maven-plugin.
+The [repeat Maven job](https://github.com/apache/causeway-viewer-webcomponents/actions/runs/51014406061) recognised the existing PRs.
+Neither inspected log reported an unresolved snapshot parent.
+The [npm job](https://github.com/apache/causeway-viewer-webcomponents/actions/runs/51014407256) covered the eight configured directories.
+The [Actions job](https://github.com/apache/causeway-viewer-webcomponents/actions/runs/51014406724) recognised the setup-node PR.
+
+### Evidence for the Causeway routing check
+
+[Dependabot PR #5](https://github.com/apache/causeway-viewer-webcomponents/pull/5) targeted viewer main and proposed actions/setup-node v6 to v7 in .github/workflows/verify.yml and .github/workflows/compatibility.yml.
+Both [verification runs](https://github.com/apache/causeway-viewer-webcomponents/actions/runs/51014983097) [passed](https://github.com/apache/causeway-viewer-webcomponents/actions/runs/51014972778).
+[PR #2](https://github.com/apache/causeway-viewer-webcomponents/pull/2) targeted htmx/pom.xml and failed verification.
+Updater discovery and candidate compatibility are separate results.
+The recorded security settings remain unknown.
+
+The archive checks passed the standalone Maven build at the recorded core SHA f1ebab1, manifest coverage, both Ruby tests, six promotion tests and the negative snapshot checks.

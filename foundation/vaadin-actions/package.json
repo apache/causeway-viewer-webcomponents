@@ -12,7 +12,7 @@
   "dependencies": {
     "@vaadin/a11y-base": "25.2.8",
     "@vaadin/button": "25.2.8",
-    "@vaadin/component-base": "25.2.8",
+    "@vaadin/component-base": "25.4.0",
     "@vaadin/vaadin-themable-mixin": "25.2.8"
   },
   "devDependencies": {

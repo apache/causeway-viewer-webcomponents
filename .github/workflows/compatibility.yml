@@ -1,0 +1,86 @@
+#
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#       https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+name: Check Causeway main
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    if: github.ref == 'refs/heads/main' && github.repository == 'apache/causeway-viewer-webcomponents'
+    runs-on: ubuntu-latest
+    outputs:
+      core: ${{ steps.resolve.outputs.core }}
+    steps:
+      - id: resolve
+        run: |
+          sha=$(git ls-remote --exit-code https://github.com/apache/causeway.git refs/heads/main | cut -f1)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "core=$sha" >> "$GITHUB_OUTPUT"
+          echo "Viewer $GITHUB_SHA, Causeway $sha"
+
+  compatibility:
+    needs: resolve
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: viewer
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: apache/causeway
+          ref: ${{ needs.resolve.outputs.core }}
+          path: framework
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26'
+      - env:
+          CORE: ${{ needs.resolve.outputs.core }}
+        run: bash viewer/.github/verify.sh "$GITHUB_WORKSPACE/framework" "$RUNNER_TEMP/maven-repository" "$CORE"
+
+  promote:
+    needs: [resolve, compatibility]
+    runs-on: ubuntu-latest
+    concurrency: viewer-baseline-promotion
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Propose verified baseline
+        env:
+          CORE: ${{ needs.resolve.outputs.core }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          python3 .github/promote.py

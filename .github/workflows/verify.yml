@@ -33,6 +33,8 @@ jobs:
         run: |
           ruby .github/coverage.rb
           ruby .github/test-coverage.rb
+          python3 -B .github/test-promote.py
+          bash .github/test-verify.sh
       - id: framework
         run: |
           sha=$(cat viewer/.github/framework-revision)

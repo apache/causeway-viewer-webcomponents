@@ -1,6 +1,7 @@
 # Web-component viewer planned changes
 
 The [Causeway plans](https://github.com/apache/causeway/tree/f1ebab1e02c5fea0dab6c8e031f59d61ef693366/openspec/planned-changes/web-component-viewer) retain the framework-owned drafts and historical roadmap.
+The [local viewer archive index](../../../migration/archive-history.md) links proposals, shared records and their provenance.
 The [original archives](https://github.com/apache/causeway/tree/f1ebab1e02c5fea0dab6c8e031f59d61ef693366/openspec/changes/archive) preserve the evidence referenced below.
 
 This directory contains complete follow-on changes and evidence-gated proposal-only drafts for the Causeway web-component viewer programme.

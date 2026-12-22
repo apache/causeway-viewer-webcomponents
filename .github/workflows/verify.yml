@@ -26,7 +26,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: viewer
+          fetch-depth: 0
           persist-credentials: false
+      - name: Check update coverage
+        working-directory: viewer
+        run: |
+          ruby .github/coverage.rb
+          ruby .github/test-coverage.rb
       - id: framework
         run: |
           sha=$(cat viewer/.github/framework-revision)
@@ -46,3 +52,9 @@ jobs:
         with:
           node-version: '26'
       - run: bash viewer/.github/verify.sh "$GITHUB_WORKSPACE/framework" "$RUNNER_TEMP/maven-repository"
+      - name: Rebuild changed frontend packages
+        if: github.event_name == 'pull_request'
+        working-directory: viewer
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: bash .github/frontend.sh "$BASE"

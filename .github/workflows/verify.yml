@@ -50,7 +50,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: '26'
       - run: bash viewer/.github/verify.sh "$GITHUB_WORKSPACE/framework" "$RUNNER_TEMP/maven-repository"

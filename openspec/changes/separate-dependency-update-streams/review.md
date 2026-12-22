@@ -1,8 +1,8 @@
-# Independent prepublication review of separate-dependency-update-streams
+# Independent final review of separate-dependency-update-streams
 
-I reviewed the viewer repository from `c081e90`, the parent of proposal `1e5a2c1`, through `895c8e2`.
+I reviewed the viewer repository from `c081e90`, the parent of proposal `1e5a2c1`, through `1b930cf`.
 The worktree and index were clean before this report.
-This checkpoint covers the local implementation and its tests.
+This checkpoint includes hosted evidence and retains the prepublication findings.
 
 ## Regressions introduced by this change
 
@@ -47,4 +47,20 @@ The recorded Vaadin Actions and Menubar audit failures remain a dependency remed
 Their audit gates remain enabled.
 No unresolved regression or additional local requirement gap found.
 I did not repeat the Maven or npm rebuilds.
-Hosted verification, Dependabot discovery and real viewer-only routing remain open under tasks 2.7, 3.2 and 3.3.
+
+### Hosted verification
+
+Only review, evidence and task records changed after `895c8e2`.
+I checked the GitHub PR files, authors, base branches, head SHAs and Actions conclusions against [the evidence](evidence.md).
+Both Maven discovery runs, the Actions update run and the npm run listing all eight directories succeeded.
+The detailed updater log analysis is recorded in the evidence.
+Dependabot [PR #5](https://github.com/apache/causeway-viewer-webcomponents/pull/5) targeted viewer main and changed setup-node in both workflows.
+Both verification runs on `e9292a0` succeeded.
+
+The compatibility run on `238f032` succeeded and GitHub Actions opened [PR #17](https://github.com/apache/causeway-viewer-webcomponents/pull/17) changing only .github/framework-revision.
+Its [verification run](https://github.com/apache/causeway-viewer-webcomponents/actions/runs/51022316293) on `692e00f` reported `action_required`.
+That demonstrates the restricted approval path.
+A maintainer must approve the workflow and confirm verification succeeds before merging.
+The baseline PR check has yet to pass and unattended merging remains unverified.
+Alert and security PR settings still need administrator confirmation.
+No unresolved regressions or unmet requirements found for this archive.

@@ -12,10 +12,10 @@
 - [x] 2.4 Verify the baseline and a post-extraction core SHA from empty caches, confirming local snapshot provenance and documenting reproduction and baseline advancement.
 - [x] 2.5 Implement a trusted promotion job that refreshes one single-file PR for the tested SHA and requests auto-merge with required checks and reviews.
 - [x] 2.6 Test repeated, concurrent, stale and failed runs, including a post-merge push and a newer successful candidate replacing a pending one.
-- [ ] 2.7 Verify hosted PR triggering and required checks with the approved identity and document manual recovery for restricted permissions or failed checks.
+- [x] 2.7 Verify hosted PR triggering and required checks with the approved identity and document manual recovery for restricted permissions or failed checks.
 
 ## 3. Exercise dependency PRs
 
 - [x] 3.1 Exercise read-only CI without secrets and check changed frontend packages, lockfiles, generated outputs and licences including a stale asset failure.
-- [ ] 3.2 Inspect hosted jobs for discovery failures including unresolved Maven parents and correct gaps.
-- [ ] 3.3 Record a real viewer-only update PR and verification outcome and share its evidence with the Causeway routing check.
+- [x] 3.2 Inspect hosted jobs for discovery failures including unresolved Maven parents and correct gaps.
+- [x] 3.3 Record a real viewer-only update PR and verification outcome and share its evidence with the Causeway routing check.

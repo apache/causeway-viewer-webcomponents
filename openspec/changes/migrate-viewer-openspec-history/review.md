@@ -1,12 +1,23 @@
 # Independent review of migrate-viewer-openspec-history
 
-I reviewed the viewer from `33ce8dd`, the parent of proposal `82e1c36`, through `75f8aaf`.
+I reviewed the viewer from `33ce8dd`, the parent of proposal `82e1c36`, through `f9db72c`.
 The index and worktree were clean before this report.
 The source comparison uses Causeway `f1ebab1e02c`.
 
 ## Regressions introduced by this change
 
 ### P1 — Keep archived markup out of the foundation source audit
+
+**Resolved in `55590ec`.**
+The audit now skips the exact viewer archive directory.
+The archived trees are unchanged since the original review.
+I ran the MT-3 checks in a disposable clone at `f9db72c`, both with `CAUSEWAY_ROOT` unset and with it pointing to Causeway.
+All four checks passed in each configuration.
+Adding obsolete markup to `openspec/changes/archive-preview/proposal.md` caused exactly the two expected failures in each configuration.
+The diagnostics identified the obsolete namespace on line 1 and the obsolete member attribute on line 2.
+No regressions remain open.
+
+#### Original finding at `75f8aaf`
 
 Import `91a5324` brings historical markup into the viewer checkout, including `openspec/changes/archive/2026-08-15-establish-graphql-web-component-foundation/design.md:60-62`.
 The unchanged traversal at `foundation/test/element-prefix.test.mjs:110-117` recursively scans that directory as live source.
@@ -35,6 +46,7 @@ The coverage inventory lists 11 live POMs, eight npm pairs and two workflows.
 All three Ruby coverage tests passed with 14 assertions.
 Staged and non-archive Git whitespace checks passed.
 The full diff flagged nine historical files whose original contents are verified by the tree IDs.
-I did not rerun the full Maven build or inspect any external service.
+I confirmed the coordinator’s repeat standalone Maven build reported `BUILD SUCCESS` in `repeat.log`.
+I did not rerun Maven or inspect any external service.
 Post-publication ancestry verification is pending.
 No further requirement gaps identified.

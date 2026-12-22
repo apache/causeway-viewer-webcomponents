@@ -25,6 +25,48 @@ Manual end-to-end verification requires a Causeway application exposing the rich
 
 Run all commands from the viewer repository root unless a command explicitly changes directory.
 
+=== Dependency updates and snapshot maintenance
+
+Dependabot checks Maven, GitHub Actions and the eight npm package directories weekly.
+Run `ruby .github/coverage.rb` to list the tracked manifests, lockfiles and workflows.
+Update the configuration when adding a package and inspect the hosted job logs for skipped POMs or unresolved parents.
+Versions managed by the Causeway BOM belong in the core queue.
+For npm PRs, run `bash .github/frontend.sh BASE_SHA` in a disposable clean clone with the PR base available.
+Review regenerated assets and licences and include required changes before merging.
+
+The PR workflow reads the exact core source commit from `.github/framework-revision`.
+It builds the snapshot locally with JDK 21 and Node 26 using the steps below.
+To repeat that check in a fresh workspace with the matching core checkout, run `bash .github/verify.sh "$CAUSEWAY" "$(mktemp -d)"`.
+The optional viewer marker must be absent from the core checkout.
+
+The separate Check Causeway main workflow runs daily at 04:17 UTC, on viewer main pushes and by manual dispatch from main.
+To reproduce a compatibility failure, use a disposable core clone, set `tested` to the full core SHA in the logs and run the following from the logged viewer revision.
+
+[source,bash]
+----
+git -C "$CAUSEWAY" checkout --detach "$tested"
+bash .github/verify.sh "$CAUSEWAY" "$(mktemp -d)" "$tested"
+----
+
+A successful run can update the single `automation/framework-revision` PR.
+Compare the run link, both SHAs and the one-line revision diff before approving workflows.
+A failed run leaves the merged baseline unchanged.
+Resolve incompatibilities before rerunning and handle any POM version change separately.
+The Causeway gitlink is always updated separately by its maintainers.
+
+==== Hosted controls and recovery
+
+Ask ASF administrators to confirm version update discovery, alerts and security PRs independently.
+For promotion, confirm permission for GitHub Actions to create PRs, enable squash and auto-merge, and require the `verify` check on an up-to-date main base through a ruleset.
+The promotion job uses the repository token and may require a maintainer to approve PR workflow runs.
+Keep required reviews in place.
+
+If PR creation fails, check the tested SHA in the logs and the automation branch before retrying.
+If necessary, propose only the verified revision manually and link the run.
+If auto-merge is unavailable, wait for verification and required approvals, then merge manually.
+If checks fail, leave the PR open for investigation and rerun compatibility after fixing the cause.
+If a merged baseline regresses, pause promotion, restore the previous verified SHA through a PR and repeat the standalone check before resuming.
+
 === Web-component Maven lifecycle
 
 For a standalone build, use a separate Causeway checkout at the revision in `.github/framework-revision`.

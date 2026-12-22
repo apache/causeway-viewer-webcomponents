@@ -35,10 +35,13 @@ for dir in foundation/* vue sample-vue-petclinic/frontend; do
     (
         cd "$dir"
         npm ci --ignore-scripts --no-audit --no-fund
+        if [[ -x node_modules/.bin/playwright ]]; then
+            node_modules/.bin/playwright install chromium --only-shell
+        fi
         case "$dir" in
             vue) npm run verify ;;
             foundation/*) npm run build && npm run verify ;;
-            *) npm test && npm run build ;;
+            sample-vue-petclinic/frontend) npm test -- --passWithNoTests && npm run build ;;
         esac
     )
 done

@@ -37,3 +37,23 @@ No archived project enters the live inventory.
 Discard temporary clones afterwards.
 
 Result:
+
+## MT-3 — Live element audit
+
+[Local viewer evidence](specs/viewer-archive-history/spec.md#requirement-local-viewer-evidence)
+
+**Given** a disposable viewer clone with Node 26 and the original historical proposals.
+
+**When** running `node --test foundation/test/element-prefix.test.mjs` with and without CAUSEWAY_ROOT, then adding a test document to openspec/changes/archive-preview and repeating.
+
+```bash
+mkdir -p openspec/changes/archive-preview
+printf '<%s-object>\n<cw-property %s="test">\n' causeway member > openspec/changes/archive-preview/proposal.md
+node --test foundation/test/element-prefix.test.mjs
+```
+
+**Then** all four tests pass before creating the fixture.
+Both obsolete tag and member API tests report the new fixture afterwards.
+Discard the clone and run the normal standalone verification on a clean checkout.
+
+Result:

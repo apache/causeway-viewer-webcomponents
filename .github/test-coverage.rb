@@ -21,7 +21,15 @@ require 'minitest/autorun'
 class CoverageTest < Minitest::Test
   def setup
     @config = YAML.safe_load(File.read('.github/dependabot.yml'))
-    @files = `git ls-files -z`.split("\0")
+    @files = live_files(`git ls-files -z`.split("\0"))
+  end
+
+  def test_archived_experiments_are_excluded_only_under_archive
+    paths = %w[pom.xml package.json package-lock.json]
+    archived = paths.map { |name| "openspec/changes/archive/example/evidence/#{name}" }
+    active = paths.map { |name| "openspec/changes/archive-preview/#{name}" }
+    assert_equal active, live_files(archived + active)
+    assert_raises(RuntimeError) { coverage(@config, live_files(@files + active)) }
   end
 
   def test_missing_and_duplicate

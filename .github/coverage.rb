@@ -18,6 +18,11 @@
 require 'yaml'
 require 'rexml/document'
 
+# Historical reproduction harnesses are frozen evidence outside the build.
+def live_files(files)
+  files.reject { |path| path.start_with?('openspec/changes/archive/') }
+end
+
 def coverage(config, files)
   expected = [['maven', '/'], ['github-actions', '/']]
   files.grep(%r{(^|/)package(-lock)?\.json$}).map { |f| File.dirname(f) }.uniq.each do |dir|
@@ -37,7 +42,7 @@ def coverage(config, files)
 end
 
 if __FILE__ == $0
-  files = `git ls-files -z`.split("\0")
+  files = live_files(`git ls-files -z`.split("\0"))
   coverage(YAML.safe_load(File.read('.github/dependabot.yml')), files)
   modules = REXML::Document.new(File.read('pom.xml')).get_elements('project/modules/module')
   reactor = ['pom.xml'] + modules.map { |m| "#{m.text}/pom.xml" }

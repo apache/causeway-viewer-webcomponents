@@ -99,6 +99,30 @@ class Promotion(unittest.TestCase):
         self.update("4")
         self.assertEqual(self.count("merge"), 2)
 
+    def test_retained_branch_after_merge(self):
+        self.update("2")
+        self.real("git", "restore", "--source=HEAD", "--staged", "--worktree", p.FILE)
+        self.real("git", "-c", "user.name=test", "-c", "user.email=test@example.org",
+                  "merge", "--no-ff", "-m", "merge proposal", "origin/" + p.BRANCH)
+        self.main = self.base = self.real("git", "rev-parse", "HEAD")
+        self.update("3")
+        self.assertEqual(self.count("create"), 2)
+        self.assertEqual(self.real("git", "diff", "--name-only", "HEAD", "origin/"+p.BRANCH), p.FILE)
+
+    def test_concurrent_writer(self):
+        # Move the remote branch after inspection but before the non-forced push.
+        def race(*args):
+            if args[:2] == ("git", "push"):
+                self.real("git", "push", "origin", "HEAD:refs/heads/" + p.BRANCH)
+                other = self.real("git", "-c", "user.name=test", "-c", "user.email=test@example.org",
+                                  "commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", "other")
+                self.real("git", "push", "origin", other + ":refs/heads/" + p.BRANCH)
+            return self.run_command(*args)
+
+        with patch.object(p, "run", race), self.assertRaises(p.subprocess.CalledProcessError):
+            self.update("2")
+        self.assertEqual(self.count("create"), 0)
+
     def test_base_race(self):
         self.main = "9" * 40
         self.update("2")

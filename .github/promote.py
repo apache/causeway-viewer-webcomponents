@@ -84,6 +84,10 @@ def promote(base, core, link):
     parents = ["-p", base]
     if remote:
         tip = sha(remote.split()[0])
+        # A retained, fully merged branch has no outstanding proposal.
+        if not pr and run("git", "merge-base", base, tip) == tip:
+            remote = ""
+    if remote:
         if pr and pr["head"]["sha"] != tip:
             raise ValueError("PR branch changed during promotion")
         if run("git", "diff", "--name-only", f"{base}...{tip}") != FILE:
@@ -91,7 +95,7 @@ def promote(base, core, link):
         pending = sha(run("git", "show", f"{tip}:{FILE}"))
         if pending != core and not newer(core, pending):
             return print("Newer candidate pending")
-        if pending == core and pr and run("git", "diff", "--name-only", base, tip) == FILE:
+        if pending == core and pr and run("git", "rev-parse", tip + "^1") == base:
             return print("Already proposed")
         parents.extend(["-p", tip])
     elif pr:

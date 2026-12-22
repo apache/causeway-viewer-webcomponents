@@ -13,7 +13,7 @@
     "@vaadin/grid": "25.2.8"
   },
   "devDependencies": {
-    "axe-core": "4.10.3",
+    "axe-core": "4.14.1",
     "esbuild": "0.27.4",
     "playwright": "1.61.0"
   }

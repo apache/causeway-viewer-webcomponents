@@ -15,7 +15,8 @@ The [framework build baseline](https://github.com/apache/causeway/blob/f1ebab1e0
 The [path list](archive-paths.txt) selects 91 archives, 91 preceding active paths and 12 retired draft paths.
 Four still-present drafts were excluded to avoid importing unrelated live state.
 Filtering the source at `f1ebab1e02c5fea0dab6c8e031f59d61ef693366` produced `0bf76f22c7b45f78f9705e45d348cc513eb66a0e`.
-The [commit map](archive-commits.txt) records 294 source and filtered commit pairs.
+The filtered commits were replayed on the viewer branch after `433096c2ca4a1b1969d0fb6432eb0c873f08d3e9`.
+The [commit map](archive-commits.txt) pairs each of the 294 original Causeway revisions with its rebased viewer revision.
 Author identities and timestamps matched for every pair.
 The 838 files in the [archive trees](archive-trees.txt) preserve original content and modes, including existing whitespace in nine generated evidence files.
 Run the following from the viewer root with a complete clone to check the imported directories.
@@ -25,7 +26,7 @@ set -e
 while read -r tree change; do
     test "$(git rev-parse "HEAD:openspec/changes/archive/$change")" = "$tree"
 done < migration/archive-trees.txt
-git merge-base --is-ancestor 0bf76f22c7b45f78f9705e45d348cc513eb66a0e HEAD
+git merge-base --is-ancestor 8506cbedf43497bc90149f7d445320d7c88657d0 HEAD
 ```
 
 ## Viewer-only changes

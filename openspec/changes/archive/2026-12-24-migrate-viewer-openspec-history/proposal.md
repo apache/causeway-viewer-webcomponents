@@ -1,6 +1,6 @@
 # Migrate viewer OpenSpec history
 
-[CAUSEWAY-4087](https://issues.apache.org/jira/browse/CAUSEWAY-4087) · [Companion change](https://github.com/apache/causeway/blob/CAUSEWAY-4087-migrate-viewer-openspec-history/openspec/changes/migrate-viewer-openspec-history/proposal.md)
+[CAUSEWAY-4087](https://issues.apache.org/jira/browse/CAUSEWAY-4087) · [Companion change](https://github.com/apache/causeway/blob/8101ef0d735c0969ae975740ecc2a03d30dc6937/openspec/changes/migrate-viewer-openspec-history/proposal.md)
 
 ## Why
 

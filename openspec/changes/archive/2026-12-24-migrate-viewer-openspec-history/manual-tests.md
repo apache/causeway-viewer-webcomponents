@@ -9,7 +9,7 @@ Run from the viewer root.
 
 **Given** a fresh clone of the history branch.
 
-**When** following the [local index](../../../migration/archive-history.md), running its verification block and inspecting the earliest proposal.
+**When** following the [local index](../../../../migration/archive-history.md), running its verification block and inspecting the earliest proposal.
 
 ```bash
 git log --follow -- openspec/changes/archive/2026-08-15-establish-graphql-web-component-foundation/proposal.md
@@ -19,7 +19,7 @@ git fsck --connectivity-only --no-dangling
 **Then** the tree checks pass for all 91 archives, 19 are labelled shared and the proposal history reaches the original planning work.
 The commit map contains 294 surviving pairs with matching authors and dates.
 Repeat after publication to detect a squash that drops ancestry.
-Public history remains *unverified* until merge.
+Verification after the merge of PR #19 confirmed that all 294 mapped commits are ancestors of `a010c5c`.
 
 Result:
 

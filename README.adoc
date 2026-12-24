@@ -12,6 +12,7 @@ Application developers should start with the link:adoc/modules/ROOT/pages/about.
 This README retains automated verification and manual contributor checks against a Causeway application.
 
 The link:migration/extraction.md[extraction record], link:migration/commit-map.txt[commit map] and link:migration/ownership.md[specification index] trace the original Causeway sources.
+The link:migration/archive-history.md[archive index] links historical proposals and evidence available in this checkout.
 
 == Prerequisites
 

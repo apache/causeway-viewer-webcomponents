@@ -1,13 +1,13 @@
 ## Context
 
-The viewer at `c3acf39` has its own OpenSpec history and [build instructions](../../../README.adoc).
+The viewer at `c3acf39` has its own OpenSpec history and [build instructions](../../../../README.adoc).
 It lacks the shared skill tree and project-level agent guidance.
 The parent framework checkout can supply a second copy of the same skill names.
 
 ## Goals / Non-Goals
 
 Make standalone clones self-contained and make the viewer the source of verification guidance when a session starts inside its checkout.
-Preserve the [migrated history](../archive/2026-12-24-migrate-viewer-openspec-history/design.md), CI and framework compatibility selection.
+Preserve the [migrated history](../2026-12-24-migrate-viewer-openspec-history/design.md), CI and framework compatibility selection.
 Do not require a shared checkout after adoption or change core's viewer pin.
 
 ## Decisions

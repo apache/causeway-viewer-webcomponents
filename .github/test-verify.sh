@@ -28,16 +28,14 @@ reject() {
         exit 1
     fi
 }
-reject
-grep "expected $(cat .github/framework-revision)" "$tmp/log"
-GITHUB_EVENT_NAME=pull_request reject "$sha"
-grep 'Only compatibility' "$tmp/log"
-export GITHUB_EVENT_NAME=schedule
-echo '<project><version>wrong</version></project>' > "$tmp/core/bom/pom.xml"
 reject "$sha"
+grep 'Pass only' "$tmp/log"
+echo '<project><version>wrong</version></project>' > "$tmp/core/bom/pom.xml"
+reject
+grep -Fq "Viewer $(git rev-parse HEAD), Causeway $sha" "$tmp/log"
 grep 'found wrong' "$tmp/log"
 sed -n 's/.*<version>\(.*\)<\/version>.*/<project><version>\1<\/version><\/project>/p' pom.xml | head -1 > "$tmp/core/bom/pom.xml"
 printf '#!/bin/sh\necho "upstream failed"\nexit 1\n' > "$tmp/mvn"
 chmod +x "$tmp/mvn"
-PATH="$tmp:$PATH" reject "$sha"
+PATH="$tmp:$PATH" reject
 grep 'upstream failed' "$tmp/log"

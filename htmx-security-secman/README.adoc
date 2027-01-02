@@ -109,7 +109,7 @@ Invalid passwords, absent users, locked users, passwordless users, and internal 
 
 == Shared bridge boundary
 
-The integration consumes `causeway-viewer-webcomponents-security-secman` for SecMan credential lookup, its credentials-erasing session principal, Causeway `UserMemento` conversion, and DAO authentication-provider construction.
+The integration consumes `causeway-extensions-secman-authentication-spring` for SecMan credential lookup, its credentials-erasing session principal, Causeway `UserMemento` conversion, and DAO authentication-provider construction.
 That bridge performs controlled anonymous lookup, preserves effective roles, tenancy, and locales captured at authentication time, and avoids a second unscoped repository lookup.
 It deliberately owns no HTMX or Vue routes, login UI, request cache, CSRF transport, session-expiry navigation, or logout presentation.
 This HTMX module continues to own all of those viewer-specific policies.

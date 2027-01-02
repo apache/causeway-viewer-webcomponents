@@ -43,9 +43,8 @@
             <artifactId>causeway-viewer-webcomponents-htmx</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.apache.causeway.viewer</groupId>
-            <artifactId>causeway-viewer-webcomponents-security-secman</artifactId>
-            <version>${project.version}</version>
+            <groupId>org.apache.causeway.extensions</groupId>
+            <artifactId>causeway-extensions-secman-authentication-spring</artifactId>
         </dependency>
         <dependency>
             <groupId>org.apache.causeway.extensions</groupId>

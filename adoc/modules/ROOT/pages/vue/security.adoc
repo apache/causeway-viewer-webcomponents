@@ -3,6 +3,8 @@
 :Notice: Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements; see the NOTICE file distributed with this work. The ASF licenses this file under the Apache License, Version 2.0, available at https://www.apache.org/licenses/LICENSE-2.0 . Unless required by applicable law or agreed to in writing, software is distributed on an AS IS BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND. See the License for the specific language governing permissions and limitations under the License.
 
 The optional `org.apache.causeway.viewer:causeway-viewer-webcomponents-vue-security-secman` server module provides local SecMan authentication for an application-owned Vue host.
+The module imports the framework xref:security:secman:authentication-spring.adoc[SecMan Spring authentication extension] transitively.
+Keep the host module import when upgrading and replace any serialized sessions that contain the previous principal class.
 It combines the shared credential bridge with protected Vue routes, server-rendered login, safe request restoration, bounded authentication context, and native logout.
 The generic Vue package does not fetch credentials, create security endpoints, or persist tokens.
 

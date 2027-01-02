@@ -1,3 +1,6 @@
+Superseded by [CAUSEWAY-4096](https://issues.apache.org/jira/browse/CAUSEWAY-4096).
+See the [framework capability and ownership record](../../../../migration/ownership.md#authentication-ownership-after-causeway-4096).
+
 ## Why
 
 The initial HTMX local-authentication change is intentionally allowed to copy and adapt SecMan-to-Spring bridging inside an optional viewer-specific integration so it can proceed without changing established security modules.

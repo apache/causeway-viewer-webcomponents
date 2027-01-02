@@ -23,12 +23,12 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
 import org.apache.causeway.viewer.webcomponents.htmx.CausewayModuleViewerWebcomponentsHtmx;
-import org.apache.causeway.viewer.webcomponents.security.secman.CausewayModuleViewerWebcomponentsSecuritySecman;
+import org.apache.causeway.extensions.secman.authentication.spring.CausewayModuleExtSecmanAuthenticationSpring;
 
 @Configuration
 @Import({
         CausewayModuleViewerWebcomponentsHtmx.class,
-        CausewayModuleViewerWebcomponentsSecuritySecman.class,
+        CausewayModuleExtSecmanAuthenticationSpring.class,
         HtmxSecmanSecurityConfiguration.class
 })
 @EnableConfigurationProperties(HtmxSecmanSecurityProperties.class)

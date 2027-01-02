@@ -47,7 +47,6 @@
         <module>foundation</module>
         <module>vue</module>
         <module>htmx</module>
-        <module>security-secman</module>
         <module>htmx-security-secman</module>
         <module>vue-security-secman</module>
         <module>sample-petclinic-domain</module>

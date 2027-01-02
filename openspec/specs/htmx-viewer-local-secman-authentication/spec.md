@@ -21,7 +21,7 @@ The generic HTMX viewer MUST retain its current dependency set and security beha
 
 ### Requirement: Existing security implementations remain unchanged
 
-The HTMX integration MUST consume the optional presentation-neutral web-component SecMan Spring bridge and MUST NOT modify existing Causeway core security, Spring security, SecMan, Wicket, or OAuth implementation code.
+The HTMX integration MUST consume the optional framework SecMan Spring authentication extension and MUST NOT modify existing Causeway core security, Spring security, SecMan, Wicket, or OAuth implementation code.
 The shared bridge SHALL remain isolated from HTMX routes and presentation while making credential and principal behavior reusable by another explicitly installed web-component host.
 
 #### Scenario: Shared bridge is consumed
@@ -275,7 +275,7 @@ The existing Petclinic default runtime and comparison journey MUST remain availa
 
 ### Requirement: HTMX authentication consumes the shared bridge
 
-The HTMX local SecMan integration SHALL consume the presentation-neutral web-component SecMan Spring bridge for credential lookup, principal state, Causeway user conversion, and DAO authentication-provider construction.
+The HTMX local SecMan integration SHALL consume the framework SecMan Spring authentication extension for credential lookup, principal state, Causeway user conversion, and DAO authentication-provider construction.
 It MUST retain ownership of HTMX paths, login presentation, request caching, CSRF transport, session-expiry handling, shell chrome, logout, and security-chain scope.
 
 #### Scenario: Secured HTMX starts after bridge extraction

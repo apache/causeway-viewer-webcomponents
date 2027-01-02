@@ -9,6 +9,7 @@ Provide optional local SecMan-backed form authentication, CSRF-safe GraphQL traf
 ### Requirement: Optional local SecMan authentication for Vue
 
 The project SHALL provide local SecMan-backed form authentication as an explicitly installed Vue web-component host integration.
+The host SHALL consume the framework SecMan Spring authentication extension for local credentials and Causeway identity.
 Generic Vue, Vue Router, foundation components, and the ordinary Vue Petclinic runtime MUST retain their existing dependency and security behavior when the integration is absent.
 
 #### Scenario: Vue integration is installed

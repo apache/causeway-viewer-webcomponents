@@ -6,7 +6,7 @@ The Causeway web-component modules provide framework-neutral browser components 
 The foundation module includes a GraphQL client provider, coordinated application menu bars, service-action prompts and invocation, coordinated object contexts, safe effective-grid and fallback composite objects, toolkit-qualified read-only scalar and ordinary-action presentation with native rollback, explicitly enabled property editing, normalized interaction results, lazy collections with `<cw-preview>` row previews, and an optional cohesive theme.
 It deliberately has no dependency on HTMX, React, Vue, Svelte, Wicket, Bootstrap, or a browser component-authoring framework.
 The separate optional HTMX and Vue modules add thin host routing, stable application shells, history, exact page selection, and lifecycle above those components.
-Optional `security-secman`, `htmx-security-secman`, and `vue-security-secman` modules provide a shared local credential bridge plus viewer-owned browser-session policy without adding authentication to the generic viewers.
+The optional `htmx-security-secman` and `vue-security-secman` modules combine the framework SecMan Spring authentication extension with viewer-owned browser sessions.
 
 Application developers should start with the link:adoc/modules/ROOT/pages/about.adoc[Web Component Viewers guide], which covers shared components, HTMX, Vue, and security integration.
 This README retains automated verification and manual contributor checks against a Causeway application.
@@ -87,7 +87,7 @@ For a combined build, initialise the pinned viewer in Causeway and use `mvn -Pvi
 Use the same local Maven repository throughout.
 
 Viewer validation must work without a packaged Petclinic domain.
-The build must include the viewer aggregator, six library modules and four sample modules.
+The build must include the viewer aggregator, five library modules and four sample modules.
 Inspect the reactor summary, Surefire reports and foundation and HTMX Node test summaries.
 Check that the HTMX Petclinic integration test ran and that asset verification succeeded.
 A skipped suite cannot establish a passing baseline.
@@ -195,7 +195,7 @@ Exact host-owned **Sign out** receives a distinct outlined treatment in native a
 Run only one application at a time because all four use port 8080 by default.
 Open `http://localhost:8080/htmx` for HTMX or `http://localhost:8080/vue/` for Vue.
 The HTMX application also exposes `/wicket/`; sign in as `sven` with password `pass` for comparison.
-See link:sample-htmx-petclinic/README.adoc[`sample-htmx-petclinic/README.adoc`], link:sample-vue-petclinic/README.adoc[`sample-vue-petclinic/README.adoc`], link:htmx/README.adoc[`htmx/README.adoc`], link:vue/README.adoc[`vue/README.adoc`], link:security-secman/README.adoc[`security-secman/README.adoc`], link:htmx-security-secman/README.adoc[`htmx-security-secman/README.adoc`], and link:vue-security-secman/README.adoc[`vue-security-secman/README.adoc`] for routes, customization, security ownership, and acceptance contracts.
+See link:sample-htmx-petclinic/README.adoc[`sample-htmx-petclinic/README.adoc`], link:sample-vue-petclinic/README.adoc[`sample-vue-petclinic/README.adoc`], link:htmx/README.adoc[`htmx/README.adoc`], link:vue/README.adoc[`vue/README.adoc`], link:htmx-security-secman/README.adoc[`htmx-security-secman/README.adoc`], and link:vue-security-secman/README.adoc[`vue-security-secman/README.adoc`] for routes, customization, security ownership, and acceptance contracts.
 
 The vanilla sample supplies its own deterministic JPA/H2 data, the same rich GraphQL endpoint, packaged foundation modules, and stable low-level automation hooks.
 Start it from the viewer repository root with:

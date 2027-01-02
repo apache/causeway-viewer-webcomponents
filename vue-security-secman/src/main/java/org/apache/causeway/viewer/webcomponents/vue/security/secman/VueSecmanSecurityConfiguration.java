@@ -41,6 +41,7 @@ import org.springframework.security.web.savedrequest.RequestCache;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.security.web.util.matcher.OrRequestMatcher;
 
+import org.apache.causeway.extensions.secman.authentication.spring.SecmanSpringAuthenticationConfiguration;
 import org.apache.causeway.core.config.CausewayConfiguration;
 
 @Configuration
@@ -80,7 +81,7 @@ class VueSecmanSecurityConfiguration {
             final HttpSecurity http,
             final VueSecmanPaths paths,
             final VueSecmanSecurityProperties securityProperties,
-            final @Qualifier("webcomponentsSecmanAuthenticationProvider")
+            final @Qualifier(SecmanSpringAuthenticationConfiguration.AUTHENTICATION_PROVIDER)
             DaoAuthenticationProvider authenticationProvider,
             final RequestCache requestCache) throws Exception {
         final var matcher = PathPatternRequestMatcher.withDefaults();

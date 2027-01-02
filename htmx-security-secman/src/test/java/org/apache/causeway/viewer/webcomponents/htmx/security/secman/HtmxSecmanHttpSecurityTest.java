@@ -29,8 +29,10 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.reset;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -53,6 +55,7 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.unauthenticated;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -114,21 +117,51 @@ class HtmxSecmanHttpSecurityTest {
     }
 
     @Test
-    void loginRejectsMissingCsrfAndInvalidCredentialsGenerically() throws Exception {
+    void loginRejectsMissingOrInvalidCsrf() throws Exception {
         mvc.perform(post("/htmx/login").param("username", "absent").param("password", "wrong"))
                 .andExpect(status().isForbidden());
         mvc.perform(post("/htmx/login").with(csrf().useInvalidToken())
                         .param("username", "absent").param("password", "wrong"))
                 .andExpect(status().isForbidden());
-        when(repository.findByUsername("absent")).thenReturn(Optional.empty());
-        mvc.perform(post("/htmx/login").with(csrf())
-                        .param("username", "absent").param("password", "wrong"))
+    }
+
+    @Test
+    void absentAccountGetsGenericLoginFailure() throws Exception {
+        assertGenericLoginFailure(Optional.empty());
+    }
+
+    @Test
+    void incorrectPasswordGetsGenericLoginFailure() throws Exception {
+        assertGenericLoginFailure(Optional.of(applicationUser("sven", "other password")));
+    }
+
+    @Test
+    void lockedAccountGetsGenericLoginFailureEvenWithCorrectPassword() throws Exception {
+        final var locked = applicationUser("sven", "correct horse");
+        when(locked.getStatus()).thenReturn(ApplicationUserStatus.LOCKED);
+        assertGenericLoginFailure(Optional.of(locked));
+    }
+
+    @Test
+    void passwordlessAccountGetsGenericLoginFailure() throws Exception {
+        final var passwordless = applicationUser("sven", "unused");
+        when(passwordless.getEncryptedPassword()).thenReturn(null);
+        assertGenericLoginFailure(Optional.of(passwordless));
+    }
+
+    private void assertGenericLoginFailure(final Optional<ApplicationUser> account) throws Exception {
+        when(repository.findByUsername("sven")).thenReturn(account);
+        final var session = new MockHttpSession();
+        mvc.perform(post("/htmx/login").session(session).with(csrf())
+                        .param("username", "sven").param("password", "correct horse"))
+                .andExpect(unauthenticated())
                 .andExpect(status().isFound())
                 .andExpect(redirectedUrl("/htmx/login?error=true"));
-        mvc.perform(get("/htmx/login").param("error", "true"))
+        verify(repository, atLeastOnce()).findByUsername("sven");
+        mvc.perform(get("/htmx/login?error=true").session(session))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Sign-in failed. Check your username and password.")))
-                .andExpect(content().string(org.hamcrest.Matchers.not(containsString("absent"))));
+                .andExpect(content().string(org.hamcrest.Matchers.not(containsString("sven"))));
     }
 
     @Test

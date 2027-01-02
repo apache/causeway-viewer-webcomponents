@@ -4,6 +4,11 @@
 
 == Rich GraphQL
 
+Start with a working Causeway Spring Boot web application, including your domain module, persistence and security.
+Import the Causeway BOM for the same version as the viewer libraries.
+Add `org.apache.causeway.viewer:causeway-viewer-graphql-viewer` and include `org.apache.causeway.viewer.graphql.viewer.CausewayModuleViewerGraphqlViewer` in the application’s Spring `@Import`.
+Keep the endpoint and browser resources on the same origin.
+
 Enable the xref:gqlv:ROOT:setup-and-configuration.adoc[GraphQL viewer] in the application backend.
 The components require the rich schema because they consume supporting metadata as well as domain values.
 A simple-schema-only endpoint is not sufficient.

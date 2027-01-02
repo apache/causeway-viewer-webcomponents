@@ -5,14 +5,13 @@
 == Enable the viewer
 
 First configure the xref:prerequisites.adoc[rich GraphQL backend].
-Add this dependency using the same Causeway version as the application:
+With the matching Causeway BOM imported, add the host dependency (it brings in the foundation):
 
 [source,xml]
 ----
 <dependency>
     <groupId>org.apache.causeway.viewer</groupId>
     <artifactId>causeway-viewer-webcomponents-htmx</artifactId>
-    <version>${causeway.version}</version>
 </dependency>
 ----
 
@@ -24,9 +23,12 @@ The default entry point is `/htmx`, and the GraphQL endpoint defaults to `/graph
 An ordinary request receives a complete document; enhanced navigation replaces only the route fragment.
 Menus and the client context stay connected across route changes.
 
-== Run Petclinic
+== Run Petclinic from source
 
-From the repository root, with the xref:prerequisites.adoc[development prerequisites] installed:
+The sample is a separate application.
+Run it from the matching viewer checkout (the `viewers/webcomponents` directory in a combined build) after installing the framework dependencies.
+
+With the xref:prerequisites.adoc[development prerequisites] installed, run:
 
 [source,shell]
 ----

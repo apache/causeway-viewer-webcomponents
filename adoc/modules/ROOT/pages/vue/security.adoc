@@ -29,6 +29,13 @@ causeway.viewer.webcomponents.vue.security.secman.filter-chain-order=20
 causeway.viewer.webcomponents.vue.security.secman.cookies-to-delete=JSESSIONID
 ----
 
+The paths above are defaults.
+`login-path` and `logout-path` are relative to the viewer base, giving `/vue/login` and `/vue/logout` by default.
+`filter-chain-order` sets Spring Security chain precedence (lower values run first).
+`cookies-to-delete` names the cookies cleared on logout.
+`base-path` and `graph-ql-path` select the protected Vue and GraphQL routes.
+`authentication-context-path` supplies the relative session bootstrap path (default endpoint `/vue/authentication`) and `brand` labels the login page.
+
 Review existing filter chains and endpoint ownership rather than blindly adding a competing chain.
 The module does not automatically combine session and bearer-token authentication on one GraphQL path.
 

@@ -16,7 +16,12 @@
 # specific language governing permissions and limitations
 # under the License.
 name: Verify standalone viewer
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -33,17 +38,11 @@ jobs:
         run: |
           ruby .github/coverage.rb
           ruby .github/test-coverage.rb
-          python3 -B .github/test-promote.py
           bash .github/test-verify.sh
-      - id: framework
-        run: |
-          sha=$(cat viewer/.github/framework-revision)
-          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
         with:
           repository: apache/causeway
-          ref: ${{ steps.framework.outputs.sha }}
+          ref: refs/heads/main
           path: framework
           persist-credentials: false
       - uses: actions/setup-java@v6

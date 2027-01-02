@@ -24,7 +24,7 @@ Check `git diff --check` and `git diff --cached --check`.
 - For OpenSpec run `openspec validate "<name>" --type change --strict` before archive and validate affected main specs after sync.
 - For builds follow the [viewer README](README.adoc) and [verification workflow](.github/workflows/verify.yml).
   Check `mvn --version`, `node --version` and `npm --version` against JDK 21, Maven 3.9.13, Node 26 and npm 11.
-  Set `CAUSEWAY` to a separate core checkout at [.github/framework-revision](.github/framework-revision) with its optional viewer disabled.
+  Set `CAUSEWAY` to a separate core checkout of `apache/causeway` main with its optional viewer disabled.
   Install the supplemental model and core snapshot into the same temporary Maven repository as the viewer using the README steps.
   With that repository in `repo`, run `mvn -Dmaven.repo.local="$repo" -pl foundation -am verify`, replacing foundation with affected modules and consumers.
   For reactor changes reproduce CI with `bash .github/verify.sh "$CAUSEWAY" "$(mktemp -d)"`.

@@ -21,18 +21,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export CAUSEWAY_ROOT="${1:?Pass the absolute path to a fresh Causeway checkout}"
 repo="${2:?Pass the absolute path to an isolated Maven repository}"
-mode=baseline
-expected=$(cat .github/framework-revision)
-if [[ $# == 3 && "${GITHUB_EVENT_NAME:-}" != pull_request* ]]; then
-    mode=compatibility
-    expected=$3
-elif [[ $# != 2 ]]; then
-    echo "Only compatibility builds can supply a core revision" >&2
-    exit 1
-fi
+[[ $# == 2 ]] || { echo "Pass only a core checkout and Maven repository" >&2; exit 1; }
 actual=$(git -C "$CAUSEWAY_ROOT" rev-parse HEAD)
-echo "Viewer $(git rev-parse HEAD), Causeway $actual ($mode, expected $expected)"
-[[ "$expected" =~ ^[0-9a-f]{40}$ && "$actual" == "$expected" ]]
+echo "Viewer $(git rev-parse HEAD), Causeway $actual"
 [[ ! -e "$CAUSEWAY_ROOT/.build/viewer-webcomponents" && "$repo" == /* ]]
 version=$(python3 - "$CAUSEWAY_ROOT" <<'PY'
 import sys

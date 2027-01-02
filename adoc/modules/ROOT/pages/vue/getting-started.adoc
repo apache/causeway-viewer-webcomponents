@@ -4,10 +4,41 @@
 
 == Install the host integration
 
-Use `@apache-causeway/vue-viewer` with its Vue 3 and Vue Router 4 peer dependencies in the application frontend.
-For source snapshots, use the local package built by the repository rather than assuming the matching version has been published.
+With the matching Causeway BOM imported, add both `org.apache.causeway.viewer:causeway-viewer-webcomponents-foundation` and `org.apache.causeway.viewer:causeway-viewer-webcomponents-vue` to the server.
+The Maven artifacts do not install an npm dependency in your application.
 The xref:prerequisites.adoc[backend] still supplies rich GraphQL and same-origin Causeway component registration modules, styles, and toolkit assets.
 The Vue package is a host integration, not a replacement GraphQL backend or a bundle of every component asset.
+
+=== Build the frontend package
+
+Use the viewer sources pinned by your framework release.
+Record the revision with `git rev-parse HEAD` at the viewer root.
+From there, use Node 26 and npm 11 to build and check the tarball:
+
+[source,shell]
+----
+cd vue
+npm ci --ignore-scripts --no-audit --no-fund
+npm run verify
+npm pkg get version peerDependencies
+tarball="$PWD/$(npm pack --silent)"
+----
+
+Check that the printed package version matches the release you selected.
+A snapshot build produces a snapshot tarball.
+Keep the full checkout for verification because the tests use shared route fixtures and foundation sources.
+Copy the tarball to your frontend project or, in the same shell, install it by absolute path:
+
+[source,shell]
+----
+cd /path/to/application/frontend
+npm install "$tarball" 'vue@^3.5.0' 'vue-router@^4.6.0'
+----
+
+Use the application's own lockfile.
+The Petclinic source build links to a sibling directory and its lockfile is specific to that layout.
+
+=== Mount Vue
 
 In the application's Vite Vue plugin configuration, compile Causeway tags as native custom elements:
 
@@ -29,13 +60,36 @@ Create Vue Router with the application's history base, include `createCausewayRo
 Configure `endpoint`, `basePath`, and an immutable exact-logical-type `pages` registry before installing `viewer.plugin` on the Vue application.
 The sample's `frontend/src/main.ts` is the complete bootstrap reference, including component registration and presentation policy.
 
+For a minimal Vite application with a `#app` mount point and `<RouterView />` in `App.vue`, set Vite's `base` to `/vue/` and use this entry point:
+
+[source,typescript]
+----
+import {createApp} from 'vue'
+import {createRouter, createWebHistory} from 'vue-router'
+import {createCausewayRouteRecords, createCausewayVueViewer} from '@apache-causeway/vue-viewer'
+import '@apache-causeway/vue-viewer/theme.css'
+import App from './App.vue'
+
+const components = '/causeway-webcomponents/index.mjs'
+await import(/* @vite-ignore */ components)
+const router = createRouter({history: createWebHistory('/vue/'), routes: createCausewayRouteRecords()})
+const viewer = createCausewayVueViewer({router, endpoint: '/graphql', basePath: '/vue'})
+const app = createApp(App).use(router).use(viewer.plugin)
+await router.isReady()
+app.mount('#app')
+----
+
+Run `npm run build` and serve the output under `/vue/` on the backend origin.
 The application server must return the Vue document for intended client routes such as `/vue/object/**`.
 Do not let that fallback capture `/graphql`, authentication endpoints, or static assets.
 `applicationResourceBase` controls typed application-local resource navigation independently of the viewer's `basePath`.
 
-== Run Petclinic
+== Run Petclinic from source
 
-From the repository root, with the xref:prerequisites.adoc[development prerequisites] installed:
+The sample is a separate application.
+Run it from the matching viewer checkout (the `viewers/webcomponents` directory in a combined build) after installing the framework dependencies.
+
+With the xref:prerequisites.adoc[development prerequisites] installed, run:
 
 [source,shell]
 ----

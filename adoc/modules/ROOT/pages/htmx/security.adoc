@@ -27,6 +27,11 @@ causeway.viewer.webcomponents.htmx.security.secman.filter-chain-order=20
 causeway.viewer.webcomponents.htmx.security.secman.cookies-to-delete=JSESSIONID
 ----
 
+The paths above are defaults.
+`login-path` and `logout-path` are relative to the viewer base, giving `/htmx/login` and `/htmx/logout` by default.
+`filter-chain-order` sets Spring Security chain precedence (lower values run first).
+`cookies-to-delete` names the cookies cleared on logout.
+
 Review ownership and ordering of existing security chains before adding another chain.
 Mixed browser-session and bearer-token access to the same GraphQL path is not automatically composed by this module.
 

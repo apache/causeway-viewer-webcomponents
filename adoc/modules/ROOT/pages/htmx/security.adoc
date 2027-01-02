@@ -4,6 +4,8 @@
 
 The generic viewer does not authenticate users.
 The optional `org.apache.causeway.viewer:causeway-viewer-webcomponents-htmx-security-secman` module supplies local SecMan credential authentication and browser-session policy.
+The module imports the framework xref:security:secman:authentication-spring.adoc[SecMan Spring authentication extension] transitively.
+Keep the host module import when upgrading and replace any serialized sessions that contain the previous principal class.
 Use matching Causeway versions for this dependency and the selected SecMan persistence and encryption dependencies, such as `causeway-extensions-secman-persistence-jpa` and `causeway-extensions-secman-encryption-spring` under `org.apache.causeway.extensions`.
 
 Import `CausewayModuleViewerWebcomponentsHtmxSecuritySecman` together with `CausewayModuleExtSecmanPersistenceJpa` and `CausewayModuleExtSecmanEncryptionSpring` when using those implementations.

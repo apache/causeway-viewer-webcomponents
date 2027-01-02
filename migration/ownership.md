@@ -6,6 +6,12 @@ The viewer owns the transferred live specifications and drafts.
 The [archive index](archive-history.md) distinguishes moved records from shared snapshots.
 The numbered links below now open local evidence.
 
+## Authentication ownership after CAUSEWAY-4096
+
+The historical `web-component-secman-spring-authentication-bridge` entry below records the original extraction.
+Causeway now owns `secman-spring-form-authentication-bridge` under `openspec/specs` after archive, with the [proposed specification](https://github.com/apache/causeway/blob/c3275c156c188b92ba62ab81cb615fc934b3a57b/openspec/changes/promote-secman-spring-authentication/specs/secman-spring-form-authentication-bridge/spec.md) at the migration revision.
+The viewer owns the HTMX and Vue browser policies.
+
 ## Specifications
 
 | Source and viewer destination | Source requirements | Causeway archive evidence |

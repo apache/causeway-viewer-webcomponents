@@ -44,6 +44,7 @@ import org.springframework.security.web.servlet.util.matcher.PathPatternRequestM
 import org.springframework.security.web.util.matcher.OrRequestMatcher;
 import org.springframework.security.web.util.matcher.RequestMatcher;
 
+import org.apache.causeway.extensions.secman.authentication.spring.SecmanSpringAuthenticationConfiguration;
 import org.apache.causeway.core.config.CausewayConfiguration;
 import org.apache.causeway.viewer.webcomponents.htmx.HtmxAuthenticationShell;
 import org.apache.causeway.viewer.webcomponents.htmx.HtmxViewerProperties;
@@ -94,7 +95,7 @@ class HtmxSecmanSecurityConfiguration {
             final HtmxSecmanPaths paths,
             final HtmxSecmanSecurityProperties securityProperties,
             final HtmxViewerProperties viewerProperties,
-            final @Qualifier("webcomponentsSecmanAuthenticationProvider")
+            final @Qualifier(SecmanSpringAuthenticationConfiguration.AUTHENTICATION_PROVIDER)
             DaoAuthenticationProvider authenticationProvider,
             final RequestCache requestCache) throws Exception {
         final var requestMatcher = PathPatternRequestMatcher.withDefaults();

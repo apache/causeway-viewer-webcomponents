@@ -67,7 +67,7 @@ import org.apache.causeway.extensions.secman.applib.role.dom.ApplicationRole;
 import org.apache.causeway.extensions.secman.applib.user.dom.ApplicationUser;
 import org.apache.causeway.extensions.secman.applib.user.dom.ApplicationUserRepository;
 import org.apache.causeway.extensions.secman.applib.user.dom.ApplicationUserStatus;
-import org.apache.causeway.viewer.webcomponents.security.secman.SecmanSpringAuthenticationConfiguration;
+import org.apache.causeway.extensions.secman.authentication.spring.SecmanSpringAuthenticationConfiguration;
 
 @SpringJUnitWebConfig(VueSecmanHttpSecurityTest.TestConfiguration.class)
 class VueSecmanHttpSecurityTest {

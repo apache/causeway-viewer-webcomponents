@@ -60,7 +60,48 @@ Create Vue Router with the application's history base, include `createCausewayRo
 Configure `endpoint`, `basePath`, and an immutable exact-logical-type `pages` registry before installing `viewer.plugin` on the Vue application.
 The sample's `frontend/src/main.ts` is the complete bootstrap reference, including component registration and presentation policy.
 
-For a minimal Vite application with a `#app` mount point and `<RouterView />` in `App.vue`, set Vite's `base` to `/vue/` and use this entry point:
+Set Vite's `base` to `/vue/` and keep the `#app` mount point in `index.html`.
+Load the foundation styles in the document head:
+
+[source,html]
+----
+<link rel="stylesheet" href="/causeway-webcomponents/component-styles.css">
+<link rel="stylesheet" href="/causeway-webcomponents/theme.css">
+----
+
+In `src/App.vue`, keep the GraphQL client and action results mounted across route changes.
+The shell composable connects navigation and interaction events to Vue Router.
+
+[source,vue]
+----
+<script setup lang="ts">
+import {ref} from 'vue';
+import {RouterView, useRoute} from 'vue-router';
+import {useCausewayShell, useCausewayViewer} from '@apache-causeway/vue-viewer';
+
+const viewer = useCausewayViewer();
+const route = useRoute();
+const shell = useCausewayShell(ref<HTMLElement | null>(null));
+</script>
+
+<template>
+  <div ref="shell">
+    <cw-graphql-client data-causeway-shell-client :endpoint="viewer.endpoint">
+      <header><cw-menubars /></header>
+      <div data-causeway-route-loading role="status" aria-live="polite" />
+      <div data-causeway-route-announcement aria-live="polite" aria-atomic="true" />
+      <cw-action-results data-causeway-shell-result hidden />
+      <main data-causeway-router-view>
+        <RouterView v-slot="{ Component }">
+          <component :is="Component" :key="route.path" />
+        </RouterView>
+      </main>
+    </cw-graphql-client>
+  </div>
+</template>
+----
+
+Register the component module before mounting the shell in `src/main.ts`:
 
 [source,typescript]
 ----
